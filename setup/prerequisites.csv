@@ -1,0 +1,21 @@
+id,capability,required,official_source,verification
+T01,Git + Git LFS,yes,https://git-scm.com/ ; https://git-lfs.com/,git --version; git lfs version
+T02,Epic Games Launcher + compatible UE5,yes,https://dev.epicgames.com/documentation/unreal-engine/install-unreal-engine,editor + C++ blank project compile/package
+T03,Visual Studio C++ workload/Windows SDK,yes,https://visualstudio.microsoft.com/,vswhere; UBT compile
+T04,Blender,yes,https://www.blender.org/download/,blender --version; export/import test
+T05,Python venv and pinned libs,yes,https://www.python.org/downloads/,python --version; venv; test
+T06,Node LTS/npm,yes,https://nodejs.org/,node -v; npm -v
+T07,QGIS/GDAL/PROJ/PDAL,yes,https://qgis.org/ ; https://gdal.org/ ; https://proj.org/ ; https://pdal.io/,gdalinfo; projinfo; pdal info on fixture
+T08,FFmpeg/ffprobe,yes,https://ffmpeg.org/download.html,ffmpeg -version; ffprobe fixture
+T09,Cesium for Unreal,yes,https://cesium.com/learn/unreal/,test georeference + verified data
+T10,Unreal MCP official experimental,if compatible,https://dev.epicgames.com/documentation/unreal-engine/unreal-mcp-in-unreal-editor,local tools/list and sandbox create/undo actor; both clients
+T11,OpenXR + Meta Quest Link runtime,yes,https://www.meta.com/quest/setup/,"real headset tracked input, hand/controller availability check"
+T12,"Enhanced Input, UMG, Sequencer, MRQ, MetaSounds, Automation",yes,https://dev.epicgames.com/documentation/unreal-engine/,enable compatible modules; smoke test each
+T13,MediaPipe face landmarker,yes,https://developers.google.com/edge/mediapipe/solutions/vision/face_landmarker,local head pose and permission test
+T14,Pixel Streaming + WebRTC,conditional,https://dev.epicgames.com/documentation/unreal-engine/pixel-streaming-in-unreal-engine,local loopback; cost approval before cloud
+T15,Claude Code/Codex,yes,https://code.claude.com/docs/ ; https://developers.openai.com/codex/,version + project local MCP smoke
+T16,Browser test runner Playwright,yes,https://playwright.dev/,local UI test
+T17,Figma/Blender/GIS MCP,optional,discover official or audit repo,"pinned version, license, scoped capability test; CLI fallback"
+T18,ElevenLabs API or approved alternative,conditional,https://elevenlabs.io/docs/,"consent/voice license, test approved credit budget"
+T19,Supabase or approved backend,conditional,https://supabase.com/docs,guest/local first; RLS + auth test before sync
+T20,REAmcp read-only owned assets,optional,https://rea.tools/,only authorized own assets; no proprietary game RE required

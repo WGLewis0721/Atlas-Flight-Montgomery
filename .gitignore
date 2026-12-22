@@ -1,0 +1,47 @@
+# Installed tools and engine distributions
+/tools/installed/
+/software/
+/toolchain/
+/engine/
+/UE_*/
+/Engine/
+/.venv/
+node_modules/
+__pycache__/
+*.py[cod]
+
+# Unreal and test outputs
+Binaries/
+DerivedDataCache/
+Intermediate/
+Saved/
+.vs/
+/build/
+/dist/
+/artifacts/
+/data/*
+!/data/README.md
+test-results/
+playwright-report/
+/stages/*/output/**
+!/stages/*/output/README.md
+*.log
+
+# Installed agent skills, MCP servers and local configuration
+/.agents/skills/
+/.claude/skills/
+/.codex/skills/
+/.claude/settings.local.json
+/.codex/config.toml
+/.mcp.json
+/.mcp/
+/mcp/
+/tools/mcp/
+/setup/approved_packages.json
+
+# Local secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key

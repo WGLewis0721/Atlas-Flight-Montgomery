@@ -1,0 +1,31 @@
+{
+  "status": "proposed acceptance tuning except owner cruise targets and scenic detour cap",
+  "cruise_mph": {
+    "relaxed": 15,
+    "scenic": 35,
+    "adventure": 75
+  },
+  "scenic_detour_max_ratio": 1.2,
+  "simulation_hz_initial": 60,
+  "desktop_fps_target": 60,
+  "pcvr_fps_target": 90,
+  "desktop_frame_ms_p95_target": 16.67,
+  "pcvr_frame_ms_p95_target": 11.11,
+  "reference_hardware": "TBD measured by Codex",
+  "default_mix": {
+    "music": 0.65,
+    "environment": 0.7,
+    "narration": 0.85,
+    "aircraft": 0.45
+  },
+  "initial_clearance_m": 3,
+  "initial_lookahead_seconds": 3,
+  "input_tracking_stale_ms_initial": 250,
+  "hud_unobstructed_fraction_target": 0.9,
+  "era": [
+    1955,
+    1975,
+    2000,
+    "present"
+  ]
+}

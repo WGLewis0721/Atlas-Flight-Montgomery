@@ -1,0 +1,10 @@
+id,name,origin_hint,destination_hint,via_hints,status
+J01,The Heart of Montgomery,Alabama State Capitol,Riverfront Park,Dexter Avenue; Court Square,verify anchors
+J02,From the Runway,Montgomery Regional Airport,RSA Tower,,verify anchors
+J03,The Academic Journey,Alabama State University,Auburn University at Montgomery,,verify anchors
+J04,The Garden District,Cloverdale Fountain,RSA Tower,,verify anchors
+J05,River City,Riverfront Park,Alabama River,,verify anchors
+J06,East to West,EastChase Fountain,RSA Tower,,verify anchors
+J07,Montgomery's Cultural Trail,Montgomery Museum of Fine Arts,The Legacy Museum,Alabama Shakespeare Festival,verify anchors
+J08,Montgomery After Dark,Renaissance Hotel rooftop,Riverfront Park,downtown,verify anchors
+J09,A Journey Through Civil Rights History,Alabama State Capitol,The Legacy Museum,Dexter Avenue; Court Square,verify anchors; historical review

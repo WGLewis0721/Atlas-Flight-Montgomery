@@ -1,0 +1,156 @@
+[
+  {
+    "id": "00_provision",
+    "depends_on": [],
+    "required_artifacts": [
+      "tool_manifest.json",
+      "host_inventory.json",
+      "paper_flight_inventory.md",
+      "build_smoke.log"
+    ]
+  },
+  {
+    "id": "01_research",
+    "depends_on": [
+      "00_provision"
+    ],
+    "required_artifacts": [
+      "source_register.csv",
+      "coverage.geojson",
+      "research_findings.md",
+      "risk_register.md"
+    ]
+  },
+  {
+    "id": "02_design",
+    "depends_on": [
+      "01_research"
+    ],
+    "required_artifacts": [
+      "design_approval.md",
+      "screen_manifest.json",
+      "aircraft_reference.md"
+    ]
+  },
+  {
+    "id": "03_foundation",
+    "depends_on": [
+      "02_design"
+    ],
+    "required_artifacts": [
+      "architecture.md",
+      "build.log",
+      "project_manifest.json"
+    ]
+  },
+  {
+    "id": "04_flight",
+    "depends_on": [
+      "03_foundation"
+    ],
+    "required_artifacts": [
+      "flight_metrics.json",
+      "flight_review.md",
+      "capture_manifest.json"
+    ]
+  },
+  {
+    "id": "05_city_corridor",
+    "depends_on": [
+      "04_flight"
+    ],
+    "required_artifacts": [
+      "corridor_coverage.geojson",
+      "landmark_registry.csv",
+      "visual_review.md"
+    ]
+  },
+  {
+    "id": "06_routes",
+    "depends_on": [
+      "05_city_corridor"
+    ],
+    "required_artifacts": [
+      "route_tests.json",
+      "screens_review.md",
+      "route_manifest.json"
+    ]
+  },
+  {
+    "id": "07_controls_xr",
+    "depends_on": [
+      "06_routes"
+    ],
+    "required_artifacts": [
+      "device_matrix.csv",
+      "xr_metrics.json",
+      "input_tests.json"
+    ]
+  },
+  {
+    "id": "08_audio_access",
+    "depends_on": [
+      "07_controls_xr"
+    ],
+    "required_artifacts": [
+      "audio_manifest.csv",
+      "accessibility_tests.json",
+      "narration_sources.csv"
+    ]
+  },
+  {
+    "id": "09_city_scale",
+    "depends_on": [
+      "08_audio_access"
+    ],
+    "required_artifacts": [
+      "city_coverage.geojson",
+      "city_acceptance.md",
+      "perf_metrics.json"
+    ]
+  },
+  {
+    "id": "10_sharing_web",
+    "depends_on": [
+      "09_city_scale"
+    ],
+    "required_artifacts": [
+      "website_review.md",
+      "integration_tests.json",
+      "deployment_readiness.md"
+    ]
+  },
+  {
+    "id": "11_history",
+    "depends_on": [
+      "10_sharing_web"
+    ],
+    "required_artifacts": [
+      "era_manifest.csv",
+      "historical_review.md",
+      "comparison_tests.json"
+    ]
+  },
+  {
+    "id": "12_release_qa",
+    "depends_on": [
+      "11_history"
+    ],
+    "required_artifacts": [
+      "release_report.md",
+      "regression_results.json",
+      "package_manifest.json"
+    ]
+  },
+  {
+    "id": "13_trailer",
+    "depends_on": [
+      "12_release_qa"
+    ],
+    "required_artifacts": [
+      "trailer_manifest.json",
+      "website_media_review.md",
+      "export_checks.json"
+    ]
+  }
+]

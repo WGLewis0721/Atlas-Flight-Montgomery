@@ -1,0 +1,47 @@
+name: Atlas workspace checks
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  offline-checks:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version: '22'
+          package-manager-cache: false
+      - name: Check authored stage structure
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+
+          root = Path.cwd()
+          stages = json.loads((root / "_config/pipeline.json").read_text())
+          known = set()
+          for stage in stages:
+              stage_id = stage["id"]
+              assert stage_id not in known
+              assert set(stage["depends_on"]) <= known
+              known.add(stage_id)
+              folder = root / "stages" / stage_id
+              for name in ("CONTEXT.md", "references/INDEX.md", "output/README.md", "scripts/check.py"):
+                  assert (folder / name).is_file(), folder / name
+          assert known
+          PY
+          python scripts/pipeline.py status
+      - name: Render the offline design reference
+        run: |
+          npm install --prefix "$RUNNER_TEMP/atlas-browser" --no-save --ignore-scripts playwright@1.66.1
+          node "$RUNNER_TEMP/atlas-browser/node_modules/playwright/cli.js" install --with-deps chromium
+          ATLAS_PLAYWRIGHT="$RUNNER_TEMP/atlas-browser/node_modules/playwright" \
+            node stages/10_sharing_web/scripts/check-design-reference.cjs
