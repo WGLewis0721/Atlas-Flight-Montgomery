@@ -11,6 +11,7 @@ The supplied production archive contains the authored brief, stage contracts, re
 - MediaPipe 1.5.0 ran local CPU inference on the vendor sample photo, returning 478 landmarks and a finite 4 × 4 face transform. The live webcam and steering loop still need consent and validation. [Google Face Landmarker](https://developers.google.com/edge/mediapipe/solutions/vision/face_landmarker?tab=Python)
 - Claude Code and Codex CLI reported an active login. The eight bundled workflow skills for each client were checked against their counterparts and placed in their local discovery folders. Editor MCP calls remain pending.
 - The [Montgomery source checks](../shared/references/montgomery-preflight.md) report an actual GIS footprint count and elevation response. They also record which sources need coverage or rights confirmation before use.
+- QGIS 4.4.0 was installed through the reviewed WinGet package. The [GIS smoke](../stages/01_research/scripts/check-gis.ps1) used GDAL 3.13.3 to reproject a real USGS DEM sample, PROJ 9.8.1 with the verified NOAA Alabama grid, QGIS to reproject the USGS measurement to a GeoPackage, and PDAL 2.10.0 to round-trip the measurement through LAS. This checks file handling and the local horizontal transform. The production AOI and vertical datum remain open.
 
 ## Laptop development and production validation
 
@@ -23,3 +24,7 @@ Use the ignored `stages/00_provision/output/` for host receipts, logs, precise i
 ## Reproduce the local MediaPipe check
 
 Create a Python 3.12 x64 virtual environment and install the exact Windows wheels with `python -m pip install --only-binary=:all: --require-hashes -r setup/requirements-mediapipe-win-py312.txt` using that environment's interpreter. Run `python stages/07_controls_xr/scripts/face-landmarker-smoke.py MODEL IMAGE`. The [versioned model](https://storage.googleapis.com/mediapipe-models/face_landmarker/face_landmarker/float16/1/face_landmarker.task) yielded SHA-256 `64184e229b263107bc2b804c6625db1341ff2bb731874b0bcc2fe6544e0bc9ff`. The [vendor sample photo](https://storage.googleapis.com/mediapipe-assets/business-person.png) yielded SHA-256 `1f61cf0603cef77ffca4e24848ddf8290b5651d03b957e93b742c9ef963b5c11`.
+
+## Reproduce the local GIS check
+
+Use PowerShell 7 with the QGIS installation's `bin` directory on `PATH`. For the preferred Alabama transform, add the cache directory containing the verified [NOAA grid](https://cdn.proj.org/us_noaa_alhpgn.tif) alongside the QGIS PROJ database directory in `PROJ_DATA`. The [PROJ catalog](https://cdn.proj.org/files.geojson) gives SHA-256 `bc633833c2b03ec4c9776c7b89952e6a50e926f9cc1202302bb9e36df8e93383`. Use the QGIS process executable with the QGIS and Qt runtime paths set for the same shell. Pass the sampled DEM, probe JSON and QGIS executable into `stages/01_research/scripts/check-gis.ps1` as `-SourceDem`, `-PointProbe` and `-QgisProcess`.
